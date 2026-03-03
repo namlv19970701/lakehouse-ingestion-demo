@@ -247,25 +247,6 @@ Data persistence is configured via Docker volumes:
    - Create DAGs that coordinate NiFi, Spark, and other services
    - Schedule and monitor pipeline executions
 
-### Example Airflow DAG
-
-```python
-from airflow import DAG
-from airflow.operators.bash import BashOperator
-from datetime import datetime
-
-with DAG(
-    'lakehouse_pipeline',
-    start_date=datetime(2024, 1, 1),
-    schedule_interval='@daily',
-) as dag:
-    
-    spark_job = BashOperator(
-        task_id='run_spark_job',
-        bash_command='spark-submit --master spark://spark-master:7077 /path/to/job.py'
-    )
-```
-
 ## 📁 Project Structure
 
 ```
